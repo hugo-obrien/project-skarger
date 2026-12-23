@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "edit", "resource": "Library/**", "effect": "deny" },
+    { "action": "edit", "resource": "Temp/**", "effect": "deny" },
+    { "action": "edit", "resource": "Logs/**", "effect": "deny" },
+    { "action": "edit", "resource": "obj/**", "effect": "deny" },
+    { "action": "edit", "resource": "UserSettings/**", "effect": "deny" },
+    { "action": "edit", "resource": ".vs/**", "effect": "deny" },
+    { "action": "edit", "resource": ".idea/**", "effect": "deny" },
+    { "action": "edit", "resource": ".doaid/**", "effect": "deny" },
+    { "action": "edit", "resource": "*.csproj", "effect": "deny" },
+    { "action": "edit", "resource": "*.sln", "effect": "deny" },
+    { "action": "edit", "resource": "*.slnx", "effect": "deny" },
+
+    { "action": "shell", "resource": "git commit*", "effect": "ask" },
+    { "action": "shell", "resource": "git push*", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean*", "effect": "ask" },
+    { "action": "shell", "resource": "git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "git checkout -- *", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "Remove-Item *", "effect": "ask" },
+    { "action": "shell", "resource": "del *", "effect": "ask" }
+  ]
+}
