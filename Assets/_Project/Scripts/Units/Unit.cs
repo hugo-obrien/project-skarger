@@ -216,7 +216,6 @@ namespace _Project.Scripts.Units {
 
         public void DispatchAnimationEvent(string eventName)
         {
-            Debug.Log("Unit.DispatchAnimationEvent() called");
             OnAnimationEvent?.Invoke(eventName);
         }
 

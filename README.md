@@ -10,6 +10,7 @@
 - [Technical Design Documents](Docs/TDD/) (~~не~~скоро)
 - [Narrative Design Documents](Docs/NDD/) (~~не~~скоро)
 - [Roadmap](Docs/Roadmap.md)
+- [Настройка Unity MCP](Docs/Unity-MCP-Setup.md)
 
 ## 🛠 Технологии
 
