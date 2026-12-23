@@ -1,6 +1,5 @@
 using _Project.Scripts.Systems;
 using _Project.Scripts.UI;
-using _Project.Scripts.UI.Console;
 using _Project.Scripts.Units;
 using _Project.Scripts.Utils;
 using UnityEngine;
@@ -26,7 +25,6 @@ namespace _Project.Scripts.Controllers
         private SelectionGroup selectionGroup;
         private SelectionHandler selectionHandler;
         private RightClickHandler rightClickHandler;
-        private DebugConsole console;
 
         private GameControls Controls => GameControlsProvider.Instance.Controls;
 
@@ -47,8 +45,6 @@ namespace _Project.Scripts.Controllers
             {
                 MainCamera = mainCamera
             };
-
-            console = FindAnyObjectByType<DebugConsole>();
         }
 
         private void Reset()
@@ -63,11 +59,6 @@ namespace _Project.Scripts.Controllers
                 mainCamera = Camera.main;
                 if (mainCamera == null) return;
                 selectionHandler.MainCamera = mainCamera;
-            }
-
-            if (console != null && console.IsOpen)
-            {
-                return;
             }
 
             if (Controls.GameControl.CancelCommand.WasPressedThisFrame())

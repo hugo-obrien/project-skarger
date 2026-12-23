@@ -52,19 +52,38 @@ namespace _Project.Scripts.UI.Console {
         }
 
         private void Update() {
-            if (Controls.DevTools.ToggleConsole.WasPressedThisFrame()) {
-                ToggleConsole();
+            if (isOpen && GameControlsProvider.InstanceOrNull != null &&
+                GameControlsProvider.InstanceOrNull.CurrentMode != InputMode.Console)
+            {
+                CloseConsole();
+                return;
             }
 
-            if (isOpen && Controls.Console.CloseConsole.WasPressedThisFrame())
+            if (Controls.DevTools.ToggleConsole.WasPressedThisFrame()) {
+                ToggleConsole();
+                return;
+            }
+
+            if (isOpen && (Controls.Console.ToggleConsole.WasPressedThisFrame() ||
+                           Controls.Console.CloseConsole.WasPressedThisFrame()))
             {
                 ToggleConsole();
             }
         }
-        
+
+        private void OnDisable()
+        {
+            if (!isOpen) return;
+
+            CloseConsole();
+        }
+
         private void OnDestroy()
         {
-            inputField.onEndEdit.RemoveListener(OnInputSubmitted);
+            if (inputField != null)
+            {
+                inputField.onSubmit.RemoveListener(OnInputSubmitted);
+            }
         }
         
         private void Initialize()
@@ -89,18 +108,38 @@ namespace _Project.Scripts.UI.Console {
 
         private void ToggleConsole()
         {
-            isOpen = !isOpen;
-            consolePanel.SetActive(isOpen);
-
             if (isOpen)
             {
-                inputField.ActivateInputField();
-                inputField.Select();
+                CloseConsole();
+                return;
             }
-            else
+
+            OpenConsole();
+        }
+
+        private void OpenConsole()
+        {
+            isOpen = true;
+            consolePanel.SetActive(true);
+            GameControlsProvider.Instance.SetConsoleMode();
+            inputField.ActivateInputField();
+            inputField.Select();
+        }
+
+        private void CloseConsole()
+        {
+            isOpen = false;
+            if (inputField != null)
             {
                 inputField.DeactivateInputField();
             }
+
+            if (consolePanel != null)
+            {
+                consolePanel.SetActive(false);
+            }
+
+            GameControlsProvider.InstanceOrNull?.SetGameplayMode();
         }
 
         public void RegisterCommand(IConsoleCommand command) {

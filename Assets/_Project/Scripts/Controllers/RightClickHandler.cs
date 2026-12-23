@@ -1,7 +1,6 @@
 using _Project.Scripts.Controllers.ContextActions;
 using _Project.Scripts.Systems;
 using _Project.Scripts.UI;
-using _Project.Scripts.UI.Console;
 using _Project.Scripts.Units;
 using _Project.Scripts.Utils;
 using UnityEngine;
@@ -26,7 +25,6 @@ namespace _Project.Scripts.Controllers {
         [SerializeField] private ContextAction[] contextActions;
 
         private SelectionGroup _selectionGroup;
-        private DebugConsole _console;
         private LayerMask _combinedClickedMask;
         private LayerMask _unitLayer;
         private MoveMarkerPresenter _moveMarkerPresenter;
@@ -45,8 +43,6 @@ namespace _Project.Scripts.Controllers {
             _moveMarkerPresenter = new MoveMarkerPresenter(moveMarkerPrefab);
             _contextBuilder = new RightClickContextBuilder(interactiveLayers);
             _actionResolver = new ContextActionResolver(contextActions);
-
-            _console = FindAnyObjectByType<DebugConsole>();
         }
 
         private void OnDestroy() {
@@ -63,8 +59,6 @@ namespace _Project.Scripts.Controllers {
             }
 
             _moveMarkerPresenter.Tick();
-
-            if (_console != null && _console.IsOpen) return;
 
             if (Controls.GameControl.Command.WasPressedThisFrame() && !UiUtils.IsPointerOverUI() &&
                 _selectionGroup.HasPlayerControlledUnits()) {

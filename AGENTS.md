@@ -85,5 +85,5 @@ MCP for Unity настроен через `stdio`, инструменты дос
 
 - Демо-объекты MCP-проверки (`Test_RedCube`, `Test_BlueCylinder`, `Test_GreenCone`) сгруппированы в `DemoObjects` в `SampleScene`, слой `Obstacle`; учитываются в NavMesh. Не добавляй в сцену новый мусор без необходимости.
 - `DefaultWeaponProvider` — временная заглушка до появления системы экипировки.
-- В `DebugConsole` открытая консоль блокирует игровой ввод; переключение ActionMaps (Roadmap 0.3) ещё не сделано.
+- Переключение ввода `Gameplay` / `Console` реализовано в `GameControlsProvider`; `DebugConsole` при открытии/закрытии переключает ActionMaps (Roadmap 0.3). `DebugConsole.IsOpen` остался информационным свойством.
 - `Docs/TDD/` и `Docs/NDD/` пока содержат только README-заглушки (разделы в разработке).

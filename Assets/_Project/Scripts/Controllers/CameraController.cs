@@ -1,5 +1,4 @@
 using _Project.Scripts.Systems;
-using _Project.Scripts.UI.Console;
 using _Project.Scripts.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -42,13 +41,6 @@ namespace _Project.Scripts.Controllers
         private bool pointerPositionReady;
         private Vector2 lastPointerPosition;
 
-        private DebugConsole console;
-
-        private void Awake()
-        {
-            console = FindAnyObjectByType<DebugConsole>();
-        }
-
         private void OnEnable()
         {
             Controls.CameraControl.Zoom.performed += OnZoomPerformed;
@@ -63,11 +55,14 @@ namespace _Project.Scripts.Controllers
 
         private void Update()
         {
-            if (console != null && console.IsOpen)
+            if (!Controls.CameraControl.enabled)
             {
+                ClearFrameInput();
+                wasOverGameView = false;
+                pointerPositionReady = false;
                 return;
             }
-            
+
             float deltaTime = Time.deltaTime;
 
             ApplyRotation(deltaTime);
@@ -197,6 +192,11 @@ namespace _Project.Scripts.Controllers
 
         private Vector2 GetEdgeScrollInput()
         {
+            if (!Controls.GameControl.PointerPosition.enabled)
+            {
+                return Vector2.zero;
+            }
+
             bool overGameView = IsPointerOverGameView();
             if (!overGameView)
             {
