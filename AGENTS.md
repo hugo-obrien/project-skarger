@@ -29,7 +29,8 @@
 - `Assets/_Project/Scripts/Systems/` — `BootstrapManager`, `GameControlsProvider`, `GameTimeManager`, `AnimationEventProxy`.
 - `Assets/_Project/Scripts/UI/` — маркеры, выделение, речевые пузыри, `DebugConsole`.
 - `Assets/_Project/Scripts/Dev/` — dev-инструменты (`DevSpawner`).
-- `Assets/_Project/Tests/` — тесты (сейчас папка `EditMode` пустая, автотестов ещё нет).
+- `Assets/_Project/Tests/EditMode/` — EditMode-тесты (NUnit, asmdef `ProjectSkarger.Tests.EditMode`); см. `Docs/TDD/testing.md`.
+- `Assets/_Project/ProjectSkarger.Runtime.asmdef` — runtime-сборка проекта (скрипты в `Scripts/` и `Input/GameControls.cs`).
 - `Assets/_Project/Scenes/SampleScene.unity` — основная рабочая сцена (есть NavMeshSurface и dev-юниты).
 - `Assets/_Project/Prefabs/` — префабы, в т.ч. `ContextActions/*.asset` и снаряды.
 

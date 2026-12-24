@@ -9,4 +9,5 @@
 
 ## Документы
 
+- [Тестирование](testing.md)
 - [Polling vs Events в Unity Input System (Roadmap 0.4)](input-polling-vs-events.md)
