@@ -9,5 +9,6 @@
 
 ## Документы
 
+- [Система конфигураций](config-system.md)
 - [Тестирование](testing.md)
 - [Polling vs Events в Unity Input System (Roadmap 0.4)](input-polling-vs-events.md)

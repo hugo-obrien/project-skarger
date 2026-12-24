@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 154b427a32b58b647b49de0c0e058f44, type: 3}
+  m_Name: ConfigAssetCatalog
+  m_EditorClassIdentifier: ProjectSkarger.Runtime::_Project.Scripts.Config.ConfigAssetCatalog
+  entries:
+  - key: weapon.ranged.projectile.default
+    asset: {fileID: 7714360416711428961, guid: 7667f37ca8177e14398235285c885bfd, type: 3}
+  - key: weapon.spell.projectile.default
+    asset: {fileID: 7714360416711428961, guid: e14152e75e77aa341b2683cc801f3051, type: 3}
+  - key: weapon.ranged.hitVfx.default
+    asset: {fileID: 5371751816997110140, guid: 05537cbdf70f32f448e679003dc4b1bb, type: 3}
+  - key: weapon.spell.hitVfx.default
+    asset: {fileID: 5371751816997110140, guid: 05537cbdf70f32f448e679003dc4b1bb, type: 3}

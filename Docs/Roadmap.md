@@ -41,7 +41,8 @@ controls.GameControl.Select.performed += ctx => OnSelectPerformed(ctx.ReadValue<
 controls.GameControl.Select.performed -= ctx => OnSelectPerformed(ctx.ReadValue<Vector2>());
 
 ## Спринт 1: Foundation Systems (Фундаментальные системы)
-### 1.0 Система загрузки конфигураций
+### 1.0 Система загрузки конфигураций ✅
+**Статус:** выполнено (`Docs/Specs/002-config-system.md`, `Docs/TDD/config-system.md`). JSON-сущности в `Assets/StreamingAssets/Configs/Weapons/`, CSV-таблицы в `Tables/`; загрузка `ConfigLoader`, валидация `Tools → Configs → Validate`, ключи ассетов/дефолты через `ConfigAssetCatalog`; EditMode-тесты.
 **Цель:** Система, позволяющая создавать, редактировать и хранить данные о сущностях игры в формате, удобном для работы (CSV, JSON)
 
 **Задачи**
@@ -100,17 +101,27 @@ ISkillSystem (интерфейс)
 ## 3 State
 ### In-Game state (loading/unloading)
 ### Save&Load system
+## 4 Localization
+**Цель:** система локализации текстов (RU/EN и другие языки) с переключением языка и fallback.
+**Задачи:**
+- Выбрать формат хранения переводов (JSON/CSV/таблицы, совместимость с `StreamingAssets`/Addressables).
+- Реализовать `ILocalizationProvider` (`TryGet(key, locale, out value)`) и загрузку таблиц по локалям.
+- Подключить `DisplayNameLocalizer` к системе локализации для `displayName` конфигов (ключ — не текст).
+- Fallback: при отсутствии перевода/локали/системы использовать ключ `displayName` as is.
+- Поддержать ключи локализации в UI, диалогах, квестах, предметах, навыках и других текстах.
+- Инструмент проверки отсутствующих ключей/переводов (Editor-валидация + тесты).
 # Отдалённая перспектива
-## 4 Locations
-## 5 Craft
-## 6 Timeline
-## 7 Vertical slice
+## 5 Locations
+## 6 Craft
+## 7 Timeline
+## 8 Vertical slice
 # И вот только где-то здесь начинается реальный продакшен
 
 # История изменений
 
-| Версия | Дата       | Автор | Изменения               |
-|--------|------------|------|-------------------------|
-| 0.1    | 12.10.2026 | Hugo | Первый черновик         |
-| 0.2    | 22.10.2026 | Hugo | Багфиксы и Action Queue |
-| 0.3    | 23.12.2026 | Hugo | 0.3/0.3.1: ActionMaps для консоли; заметка по 0.4 (Polling vs Events) |
+| Версия | Дата       | Автор | Изменения                                                             |
+|--------|------------|-------|-----------------------------------------------------------------------|
+| 0.1    | 12.10.2026 | Hugo  | Первый черновик                                                       |
+| 0.2    | 22.10.2026 | Hugo  | Багфиксы и Action Queue                                               |
+| 0.3    | 23.12.2026 | Hugo  | 0.3/0.3.1: ActionMaps для консоли; заметка по 0.4 (Polling vs Events) |
+| 0.4    | 24.12.2026 | Hugo  | Roadmap: система локализации добавлена в перспективу                  |

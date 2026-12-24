@@ -19,6 +19,12 @@
 - `FactionRelationsTests` — враждебность фракций (User/Allied/Enemy/Neutral), симметричность, нейтралитет.
 - `FormationResolverTests` — построение точек формации: одиночный юнит, группа с минимальными интервалами, пустая группа.
 - `GameControlsActionMapsTests` — наличие карт `GameControl` / `CameraControl` / `DevTools` / `Console`, биндинги `ToggleConsole` (backquote) и `CloseConsole` (Escape), разделение `Pause`/`SpeedUp`.
+- `DefinitionRegistryTests` — регистрация, поиск по ID, дубликаты, ошибки некорректных ID.
+- `CsvTableParserTests` — CSV с кавычками/запятыми/экранированием, CRLF/пустые строки, ошибки с номером строки и полем, дубликаты/неизвестные колонки, NaN.
+- `ConfigLoaderTests` — загрузка валидных JSON/CSV, агрегирование ошибок (файл/строка/поле), дубликаты ID, невалидные значения и примеры из `StreamingAssets`.
+- `ConfigAssetResolverTests` — явные ключи, fallback по типу/категории, иконки, каталог по умолчанию.
+- `ConfigValidatorTests` — правила валидности ID.
+- `DisplayNameLocalizerTests` — локализация `displayName` по ключу/локали и fallback на ключ as is.
 
 ## Что уже покрыто (PlayMode)
 

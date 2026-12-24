@@ -31,7 +31,11 @@
 - `Assets/_Project/Scripts/Dev/` — dev-инструменты (`DevSpawner`).
 - `Assets/_Project/Tests/EditMode/` — EditMode-тесты (NUnit, asmdef `ProjectSkarger.Tests.EditMode`); см. `Docs/TDD/testing.md`.
 - `Assets/_Project/Tests/PlayMode/` — PlayMode-тесты (NUnit/UnityTest, asmdef `ProjectSkarger.Tests.PlayMode`); см. `Docs/TDD/testing.md`.
-- `Assets/_Project/ProjectSkarger.Runtime.asmdef` — runtime-сборка проекта (скрипты в `Scripts/` и `Input/GameControls.cs`).
+- `Assets/_Project/Scripts/Config/` — система конфигураций: `ConfigLoader`, `CsvTableParser`, `DefinitionRegistry<T>`, `ConfigAssetCatalog`/`ConfigAssetResolver`, DTO `WeaponDefinition`/`ItemDefinition`; см. `Docs/TDD/config-system.md`.
+- `Assets/StreamingAssets/Configs/` — data-конфиги (JSON по сущностям, CSV-таблицы).
+- `Assets/_Project/Editor/` — Editor-утилиты (`Tools → Configs → Validate`).
+- `Assets/_Project/Resources/Configs/ConfigAssetCatalog.asset` — каталог ключей ассетов и дефолтов.
+- `Assets/_Project/ProjectSkarger.Runtime.asmdef` — runtime-сборка проекта (скрипты в `Scripts/`, `Input/GameControls.cs`).
 - `Assets/_Project/Scenes/SampleScene.unity` — основная рабочая сцена (есть NavMeshSurface и dev-юниты).
 - `Assets/_Project/Prefabs/` — префабы, в т.ч. `ContextActions/*.asset` и снаряды.
 
@@ -42,6 +46,7 @@
 - Команды юнитов реализуют `IUnitCommand` и проходят через `UnitCommandController` / `UnitCommandQueue`; новые типы команд добавляй в `Units/Commands/`.
 - Поведение правого клика расширяй новыми `ContextAction` (`ScriptableObject`), не правь `RightClickHandler` без необходимости.
 - Параметры оружия/атак — через `WeaponProfile` / `IWeaponProvider`, не хардкодь числа в состояниях.
+- В конфигах `displayName` — это **ключ локализации** (lower-case id, не текст); локализованные строки в конфиги не пишем. Если локализации нет/ключ не найден — используется ключ `displayName` as is (`DisplayNameLocalizer`).
 - Не ломай существующие точки расширения: события `Unit` (`Died`, `ReceivedDamage`, `SelectionChanged` и т.п.), `UnitRegistry`, `FactionRelations`.
 - Не оставляй временный `Debug.Log` в runtime-коде (отладочный вывод — через `LogUtil` и только по делу).
 - Не используй `FindObjectOfType` в новом коде без необходимости; кэшируй ссылки.
@@ -77,6 +82,10 @@ MCP for Unity настроен через `stdio`, инструменты дос
 ## Git and safety
 
 - **Коммиты и `git push` — только с явного разрешения пользователя.**
+- **Формат сообщений коммитов:** префиксы в квадратных скобках с именами затронутых глобальных систем, модулей или частей проекта, затем краткое описание:
+  - `[SPEC][CONFIGS][LOCALIZATION] add config system, asset catalog and localization keys`
+  - `[TESTS] add PlayMode tests for input modes and console`
+  - теги — верхним регистром, без пробела между ними; перечисляй все значимые затронутые области (например: `[INPUT]`, `[CONFIG]`/`[CONFIGS]`, `[LOCALIZATION]`, `[UNITS]`, `[COMBAT]`, `[AI]`, `[UI]`, `[TESTS]`, `[DOCS]`, `[SPEC]`).
 - Не откатывай и не перезаписывай чужие незакоммиченные изменения; если они мешают — сообщи о них.
 - Не редактируй сгенерированные/локальные папки: `Library/`, `Temp/`, `Logs/`, `obj/`, `.vs/`, `.idea/`, `.doaid/`.
 - Не удаляй ассеты/сцены и не делай деструктивных операций в Unity без подтверждения.
@@ -88,4 +97,5 @@ MCP for Unity настроен через `stdio`, инструменты дос
 - Демо-объекты MCP-проверки (`Test_RedCube`, `Test_BlueCylinder`, `Test_GreenCone`) сгруппированы в `DemoObjects` в `SampleScene`, слой `Obstacle`; учитываются в NavMesh. Не добавляй в сцену новый мусор без необходимости.
 - `DefaultWeaponProvider` — временная заглушка до появления системы экипировки.
 - Переключение ввода `Gameplay` / `Console` реализовано в `GameControlsProvider`; `DebugConsole` при открытии/закрытии переключает ActionMaps (Roadmap 0.3). `DebugConsole.IsOpen` остался информационным свойством.
-- `Docs/TDD/` и `Docs/NDD/` пока содержат только README-заглушки (разделы в разработке).
+- `Docs/TDD/` содержит `README.md`, `config-system.md`, `testing.md` и `input-polling-vs-events.md`; `Docs/NDD/` пока только README-заглушка.
+- `displayName` в конфигах (`Assets/StreamingAssets/Configs/`) хранит ключ локализации, а не текст; fallback — ключ as is.

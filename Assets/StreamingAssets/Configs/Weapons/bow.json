@@ -1,0 +1,15 @@
+{
+  "id": "bow",
+  "displayName": "weapon.bow.name",
+  "attackType": "Ranged",
+  "minRange": 3.0,
+  "maxRange": 20.0,
+  "damage": 4.0,
+  "attackCooldown": 2.0,
+  "usesProjectile": true,
+  "projectileSpeed": 20.0,
+  "projectileHitRadius": 0.5,
+  "visualKey": "",
+  "projectileKey": "",
+  "hitVfxKey": ""
+}

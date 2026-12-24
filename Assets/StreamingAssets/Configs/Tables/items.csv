@@ -1,0 +1,3 @@
+id,displayName,weight,stackable,maxStack,itemType,iconKey
+health_potion,item.health_potion.name,0.5,true,10,Consumable,
+iron_sword,item.iron_sword.name,3.0,false,1,Weapon,

@@ -1,0 +1,15 @@
+{
+  "id": "dagger",
+  "displayName": "weapon.dagger.name",
+  "attackType": "Melee",
+  "minRange": 0.0,
+  "maxRange": 2.0,
+  "damage": 10.0,
+  "attackCooldown": 1.0,
+  "usesProjectile": false,
+  "projectileSpeed": 0.0,
+  "projectileHitRadius": 0.0,
+  "visualKey": "",
+  "projectileKey": "",
+  "hitVfxKey": ""
+}
