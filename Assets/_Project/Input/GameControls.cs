@@ -191,6 +191,16 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ToggleInventory"",
+                    ""type"": ""Button"",
+                    ""id"": ""a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -422,6 +432,17 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Modifier"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e"",
+                    ""path"": ""<Keyboard>/i"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleInventory"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -839,6 +860,7 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
         m_GameControl_Skills10 = m_GameControl.FindAction("Skills1-0", throwIfNotFound: true);
         m_GameControl_PointerPosition = m_GameControl.FindAction("PointerPosition", throwIfNotFound: true);
         m_GameControl_Modifier = m_GameControl.FindAction("Modifier", throwIfNotFound: true);
+        m_GameControl_ToggleInventory = m_GameControl.FindAction("ToggleInventory", throwIfNotFound: true);
         // CameraControl
         m_CameraControl = asset.FindActionMap("CameraControl", throwIfNotFound: true);
         m_CameraControl_Move = m_CameraControl.FindAction("Move", throwIfNotFound: true);
@@ -950,6 +972,7 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_GameControl_Skills10;
     private readonly InputAction m_GameControl_PointerPosition;
     private readonly InputAction m_GameControl_Modifier;
+    private readonly InputAction m_GameControl_ToggleInventory;
     /// <summary>
     /// Provides access to input actions defined in input action map "GameControl".
     /// </summary>
@@ -1001,6 +1024,10 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "GameControl/Modifier".
         /// </summary>
         public InputAction @Modifier => m_Wrapper.m_GameControl_Modifier;
+        /// <summary>
+        /// Provides access to the underlying input action "GameControl/ToggleInventory".
+        /// </summary>
+        public InputAction @ToggleInventory => m_Wrapper.m_GameControl_ToggleInventory;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1057,6 +1084,9 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
             @Modifier.started += instance.OnModifier;
             @Modifier.performed += instance.OnModifier;
             @Modifier.canceled += instance.OnModifier;
+            @ToggleInventory.started += instance.OnToggleInventory;
+            @ToggleInventory.performed += instance.OnToggleInventory;
+            @ToggleInventory.canceled += instance.OnToggleInventory;
         }
 
         /// <summary>
@@ -1098,6 +1128,9 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
             @Modifier.started -= instance.OnModifier;
             @Modifier.performed -= instance.OnModifier;
             @Modifier.canceled -= instance.OnModifier;
+            @ToggleInventory.started -= instance.OnToggleInventory;
+            @ToggleInventory.performed -= instance.OnToggleInventory;
+            @ToggleInventory.canceled -= instance.OnToggleInventory;
         }
 
         /// <summary>
@@ -1595,6 +1628,13 @@ public partial class @GameControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnModifier(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleInventory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleInventory(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "CameraControl" which allows adding and removing callbacks.

@@ -197,6 +197,9 @@ GameObject:
   - component: {fileID: 1882361898127739755}
   - component: {fileID: 1337551959730775683}
   - component: {fileID: 6015466663810270739}
+  - component: {fileID: 8141568136575115864}
+  - component: {fileID: 6105224955191745050}
+  - component: {fileID: 7902814659840602048}
   m_Layer: 8
   m_Name: Unit
   m_TagString: Untagged
@@ -476,6 +479,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Units.Components.UnitSpeechBubblePresenter
   speechBubblePrefab: {fileID: 934622326811685007, guid: b37c182c0c8de0441b14c71995dddbfc, type: 3}
   speechBubbleAnchor: {fileID: 4459878377627995049}
+--- !u!114 &8141568136575115864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7183093526189999512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f406c1fe960ab7a469674a849c9d2ab5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ProjectSkarger.Runtime::_Project.Scripts.Items.Inventory
+  capacity: 20
+--- !u!114 &6105224955191745050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7183093526189999512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f337af737f35fdf4d8b4da71fdbd57f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ProjectSkarger.Runtime::_Project.Scripts.Equipment.UnitEquipment
+--- !u!114 &7902814659840602048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7183093526189999512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a761fd54e0649984fbe58e1e6a5a3f34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ProjectSkarger.Runtime::_Project.Scripts.Equipment.UnitEquipmentIconView
+  equipment: {fileID: 0}
+  unit: {fileID: 0}
+  targetCamera: {fileID: 0}
+  localOffset: {x: 0, y: 2.4, z: 0}
+  iconSpacing: 0.55
 --- !u!1001 &411184435666891832
 PrefabInstance:
   m_ObjectHideFlags: 0

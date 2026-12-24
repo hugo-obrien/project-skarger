@@ -3,18 +3,15 @@ using UnityEngine;
 namespace _Project.Scripts.Combat
 {
     /// <summary>
-    /// Stub implementation of <see cref="IWeaponProvider"/> for the not-yet-existing
-    /// equipment system: all weapon profiles are simply configured in the Inspector
-    /// (per-unit overrides via a component on the unit, or project-wide defaults).
-    ///
-    /// When the real equipment system is implemented, it will replace (or feed) this
-    /// component without any changes to the combat state machine.
+    /// Fallback implementation of <see cref="IWeaponProvider"/> for units without an
+    /// equipped weapon (and the source of fallback projectile/VFX profiles for
+    /// <see cref="EquipmentWeaponProvider"/>). Profiles are configured in the Inspector.
     /// </summary>
     [DisallowMultipleComponent]
     public class DefaultWeaponProvider : MonoBehaviour, IWeaponProvider
     {
-        [Header("Wielding (stub until the equipment system exists)")]
-        [Tooltip("Which attack the unit performs by default. Later this will be derived from the equipped weapon")]
+        [Header("Wielding (fallback without an equipped weapon)")]
+        [Tooltip("Which attack the unit performs when no weapon is equipped")]
         [SerializeField] private AttackType defaultAttackType = AttackType.Melee;
 
         [Header("Melee weapon profile")] [SerializeField]

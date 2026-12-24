@@ -32,6 +32,10 @@
 - `Assets/_Project/Tests/EditMode/` — EditMode-тесты (NUnit, asmdef `ProjectSkarger.Tests.EditMode`); см. `Docs/TDD/testing.md`.
 - `Assets/_Project/Tests/PlayMode/` — PlayMode-тесты (NUnit/UnityTest, asmdef `ProjectSkarger.Tests.PlayMode`); см. `Docs/TDD/testing.md`.
 - `Assets/_Project/Scripts/Config/` — система конфигураций: `ConfigLoader`, `CsvTableParser`, `DefinitionRegistry<T>`, `ConfigAssetCatalog`/`ConfigAssetResolver`, DTO `WeaponDefinition`/`ItemDefinition`; см. `Docs/TDD/config-system.md`.
+- `Assets/_Project/Scripts/Items/` — `Item`, `ItemStack`, `Inventory`.
+- `Assets/_Project/Scripts/Equipment/` — `UnitEquipment`, `EquipmentSlotRules`, `EquipmentEffects`, `UnitEquipmentIconView`; см. `Docs/TDD/inventory-equipment.md`.
+- `Assets/_Project/Scripts/Combat/` — профили боя, `WeaponProfileFactory`, `EquipmentWeaponProvider`.
+- `Assets/_Project/Scripts/UI/Inventory/` — `InventoryUI`, `InventorySlotUI`; префаб `Assets/_Project/Resources/Prefabs/InventoryUI.prefab`.
 - `Assets/StreamingAssets/Configs/` — data-конфиги (JSON по сущностям, CSV-таблицы).
 - `Assets/_Project/Editor/` — Editor-утилиты (`Tools → Configs → Validate`).
 - `Assets/_Project/Resources/Configs/ConfigAssetCatalog.asset` — каталог ключей ассетов и дефолтов.
@@ -95,7 +99,7 @@ MCP for Unity настроен через `stdio`, инструменты дос
 ## Known current state / gotchas
 
 - Демо-объекты MCP-проверки (`Test_RedCube`, `Test_BlueCylinder`, `Test_GreenCone`) сгруппированы в `DemoObjects` в `SampleScene`, слой `Obstacle`; учитываются в NavMesh. Не добавляй в сцену новый мусор без необходимости.
-- `DefaultWeaponProvider` — временная заглушка до появления системы экипировки.
+- `DefaultWeaponProvider` — fallback-провайдер оружия для юнитов без экипированного оружия; экипировка использует `EquipmentWeaponProvider`.
 - Переключение ввода `Gameplay` / `Console` реализовано в `GameControlsProvider`; `DebugConsole` при открытии/закрытии переключает ActionMaps (Roadmap 0.3). `DebugConsole.IsOpen` остался информационным свойством.
 - `Docs/TDD/` содержит `README.md`, `config-system.md`, `testing.md` и `input-polling-vs-events.md`; `Docs/NDD/` пока только README-заглушка.
 - `displayName` в конфигах (`Assets/StreamingAssets/Configs/`) хранит ключ локализации, а не текст; fallback — ключ as is.

@@ -97,6 +97,7 @@ namespace _Project.Scripts.UI.Console {
             
             RegisterCommand(new DamageCommand(this, defaultDamage));
             RegisterCommand(new SayCommand(this));
+            RegisterCommand(new GiveCommand(this));
             RegisterCommand(new HelpCommand(this));
 
             isInitialized = true;

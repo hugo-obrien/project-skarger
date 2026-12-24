@@ -55,6 +55,13 @@ namespace ProjectSkarger.Tests.EditMode
         }
 
         [Test]
+        public void ToggleInventory_IsBoundInGameControlMap()
+        {
+            Assert.AreEqual(1, controls.GameControl.ToggleInventory.bindings.Count);
+            Assert.AreEqual("<Keyboard>/i", controls.GameControl.ToggleInventory.bindings[0].path);
+        }
+
+        [Test]
         public void EnablingOnlyConsoleMap_DisablesGameplayInput()
         {
             controls.Console.Enable();

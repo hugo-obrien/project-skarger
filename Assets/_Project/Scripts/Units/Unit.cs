@@ -144,6 +144,21 @@ namespace _Project.Scripts.Units {
         {
             movement.SetMovementMode(mode);
         }
+
+        public void RefreshStats()
+        {
+            if (stats == null)
+            {
+                return;
+            }
+
+            if (health != null && !Mathf.Approximately(health.MaxHealth, stats.maxHealth))
+            {
+                health.Initialize(stats.maxHealth);
+            }
+
+            movement?.RefreshFromStats();
+        }
         
         public void SetCombatMode(AttackType? attackType)
                 {

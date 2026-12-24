@@ -43,9 +43,20 @@ namespace _Project.Scripts.Units.Components
 
             if (agent.isOnNavMesh && Stats != null)
             {
-                agent.acceleration = Stats.acceleration;
                 agent.stoppingDistance = Stats.stoppingDistance;
             }
+
+            RefreshFromStats();
+        }
+
+        public void RefreshFromStats()
+        {
+            if (agent == null || !agent.isOnNavMesh || Stats == null)
+            {
+                return;
+            }
+
+            agent.acceleration = Stats.acceleration;
         }
 
         public void SetMovementMode(MovementMode mode)

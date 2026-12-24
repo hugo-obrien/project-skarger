@@ -50,7 +50,8 @@ controls.GameControl.Select.performed -= ctx => OnSelectPerformed(ctx.ReadValue<
 - Реализовать загрузку сущностей для работы с ними в редакторе и внутри игры.
 - Реализовать систему маппинга игровых сущностей на текстовые id (addressables?)
 
-### 1.1 Система снаряжения (инвентарь)
+### 1.1 Система снаряжения (инвентарь) ✅
+**Статус:** выполнено (`Docs/Specs/003-inventory-equipment.md`, `Docs/TDD/inventory-equipment.md`). Инвентарь/`ItemStack`, слоты экипировки, `EquipmentEffects` (статы), оружие через `EquipmentWeaponProvider`, UI 5×4 с drag-and-drop, временные иконки над юнитом, команда `give`; EditMode/PlayMode-тесты.
 **Цель:** Базовая система инвентаря и экипировки
 
 **Задачи:**
