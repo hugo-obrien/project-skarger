@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using _Project.Scripts.Units.Stats;
 
 namespace _Project.Scripts.Config
 {
@@ -26,6 +27,8 @@ namespace _Project.Scripts.Config
 
             LoadWeapons(Path.Combine(configDirectory, ConfigPaths.WeaponsFolderName), database, errors);
             LoadItems(Path.Combine(configDirectory, ConfigPaths.ItemsTableRelativePath), database, errors);
+            LoadItemModifiers(Path.Combine(configDirectory, ConfigPaths.ItemModifiersTableRelativePath),
+                database, errors);
 
             if (errors.Count > 0)
             {
@@ -126,8 +129,11 @@ namespace _Project.Scripts.Config
             foreach (ParsedCsvRow<ItemDefinition> row in rows)
             {
                 ItemDefinition definition = row.Value;
+                definition.itemType = definition.itemType?.Trim();
+                definition.equipSlot = definition.equipSlot?.Trim();
+                definition.weaponId = definition.weaponId?.Trim();
                 int errorsBefore = errors.Count;
-                ConfigValidator.ValidateItem(definition, itemsFile, row.Line, errors);
+                ConfigValidator.ValidateItem(definition, itemsFile, row.Line, errors, database.Weapons);
 
                 if (errors.Count > errorsBefore || string.IsNullOrWhiteSpace(definition.id))
                 {
@@ -142,6 +148,53 @@ namespace _Project.Scripts.Config
                 }
 
                 database.Items.Register(definition);
+            }
+        }
+
+        private static void LoadItemModifiers(string modifiersFile, ConfigDatabase database,
+            List<ConfigValidationError> errors)
+        {
+            if (!File.Exists(modifiersFile))
+            {
+                return;
+            }
+
+            string text;
+            try
+            {
+                text = File.ReadAllText(modifiersFile);
+            }
+            catch (Exception ex)
+            {
+                errors.Add(new ConfigValidationError(modifiersFile, null, null, $"Cannot read file: {ex.Message}"));
+                return;
+            }
+
+            List<ParsedCsvRow<ItemModifierDefinition>> rows =
+                CsvTableParser.Parse<ItemModifierDefinition>(text, modifiersFile, errors);
+            var seenPairs = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (ParsedCsvRow<ItemModifierDefinition> row in rows)
+            {
+                ItemModifierDefinition definition = row.Value;
+                int errorsBefore = errors.Count;
+                ConfigValidator.ValidateItemModifier(definition, modifiersFile, row.Line, database, errors);
+
+                if (errors.Count > errorsBefore || !definition.TryGetStat(out StatType stat))
+                {
+                    continue;
+                }
+
+                string itemId = definition.itemId.Trim();
+                string pairKey = itemId + "|" + stat;
+                if (!seenPairs.Add(pairKey))
+                {
+                    errors.Add(new ConfigValidationError(modifiersFile, row.Line, "stat",
+                        $"Duplicate modifier for item '{itemId}' and stat '{stat}'."));
+                    continue;
+                }
+
+                database.ItemModifiers.Add(itemId, new StatModifier(stat, definition.value));
             }
         }
     }

@@ -1,0 +1,15 @@
+{
+  "id": "iron_sword",
+  "displayName": "weapon.iron_sword.name",
+  "attackType": "Melee",
+  "minRange": 0.0,
+  "maxRange": 2.0,
+  "damage": 12.0,
+  "attackCooldown": 1.2,
+  "usesProjectile": false,
+  "projectileSpeed": 0.0,
+  "projectileHitRadius": 0.0,
+  "visualKey": "",
+  "projectileKey": "",
+  "hitVfxKey": ""
+}

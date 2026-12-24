@@ -23,8 +23,10 @@
 - `CsvTableParserTests` — CSV с кавычками/запятыми/экранированием, CRLF/пустые строки, ошибки с номером строки и полем, дубликаты/неизвестные колонки, NaN.
 - `ConfigLoaderTests` — загрузка валидных JSON/CSV, агрегирование ошибок (файл/строка/поле), дубликаты ID, невалидные значения и примеры из `StreamingAssets`.
 - `ConfigAssetResolverTests` — явные ключи, fallback по типу/категории, иконки, каталог по умолчанию.
-- `ConfigValidatorTests` — правила валидности ID.
+- `ConfigValidatorTests` — правила валидности ID, `equipSlot`/`stat`, валидация предметов и модификаторов.
 - `DisplayNameLocalizerTests` — локализация `displayName` по ключу/локали и fallback на ключ as is.
+- `GameConfigTests` — ленивая загрузка runtime-конфигов и каталога ассетов, `Reset`.
+- `ItemStackTests` — `Item`/`ItemStack`: границы count, стекование, `Add`/`Remove`, `IsFull`/`IsEmpty`.
 
 ## Что уже покрыто (PlayMode)
 

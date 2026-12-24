@@ -9,8 +9,10 @@ Assets/StreamingAssets/Configs/
   Weapons/
     dagger.json
     bow.json
+    iron_sword.json
   Tables/
     items.csv
+    item_modifiers.csv
 ```
 
 - JSON — одна сущность = один файл, `id` обязан совпадать с именем файла (без расширения).
@@ -29,7 +31,19 @@ Assets/StreamingAssets/Configs/
 
 ### `ItemDefinition` (CSV, `Tables/items.csv`)
 
-Колонки: `id`, `displayName` (ключ локализации, не текст), `weight`, `stackable`, `maxStack`, `itemType`, `iconKey` (необязательная).
+Колонки: `id`, `displayName` (ключ локализации, не текст), `weight`, `stackable`, `maxStack`, `itemType`, `iconKey`, `equipSlot`, `weaponId` (последние три необязательные).
+
+- `itemType`: `Consumable`, `Weapon`, `Armor`, `Ring`, `Quest`, `CraftingMaterial`.
+- `equipSlot`: `None` (или пусто), `Weapon`, `Armor`, `Ring`; для экипируемых `itemType` должен совпадать со слотом, `stackable=false`, `maxStack=1`.
+- `weaponId`: обязателен для `equipSlot=Weapon` (ссылка на `WeaponDefinition.id`), для остальных пустой.
+
+### `ItemModifierDefinition` (CSV, `Tables/item_modifiers.csv`)
+
+Плоская таблица аддитивных модификаторов экипировки: `itemId,stat,value`.
+- `itemId` — существующий экипируемый предмет (`equipSlot != None`);
+- `stat` — `MaxHealth`, `WalkSpeed`, `RunSpeed`, `Acceleration`, `TurnSpeed`;
+- `value` — конечное число (знак любой);
+- пара `(itemId, stat)` уникальна; файл необязателен. Доступ в runtime: `ConfigDatabase.ItemModifiers.Get(itemId)`.
 
 ## Локализация `displayName`
 
@@ -51,6 +65,9 @@ if (db.Items.TryGet("health_potion", out ItemDefinition potion)) { ... }
 
 `ConfigLoader` собирает все ошибки (файл/строка/поле) и бросает `ConfigLoadException`, если ошибки есть.
 В Editor проверка без запуска игры: **Tools → Configs → Validate** (в Console выводится `[Configs] Validation passed: ...`).
+
+В runtime доступ к общей базе и каталогу ассетов — через `GameConfig.Database` и `GameConfig.Assets` (ленивая загрузка;
+при `ConfigLoadException` пишется ошибка в лог и возвращается пустая база; `GameConfig.Reset()` сбрасывает кэш).
 
 ## Ассеты, ключи и дефолты
 
@@ -77,5 +94,6 @@ if (db.Items.TryGet("health_potion", out ItemDefinition potion)) { ... }
 
 ## Тесты
 
-См. `Docs/TDD/testing.md`: `DefinitionRegistryTests`, `CsvTableParserTests`, `ConfigLoaderTests`, `ConfigAssetResolverTests`.
+См. `Docs/TDD/testing.md`: `DefinitionRegistryTests`, `CsvTableParserTests`, `ConfigLoaderTests`, `ConfigAssetResolverTests`,
+`ConfigValidatorTests`, `DisplayNameLocalizerTests`, `GameConfigTests`.
 Команда проверки в Unity Test Runner — EditMode, либо MCP `run_tests` (`mode: "EditMode"`).

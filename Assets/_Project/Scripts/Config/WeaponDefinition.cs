@@ -34,7 +34,7 @@ namespace _Project.Scripts.Config
             }
 
             string candidate = attackType.Trim();
-            if (int.TryParse(candidate, out _))
+            if (candidate.IndexOf(',') >= 0 || int.TryParse(candidate, out _))
             {
                 return false;
             }

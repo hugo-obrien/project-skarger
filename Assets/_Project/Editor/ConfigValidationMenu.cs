@@ -29,7 +29,7 @@ namespace ProjectSkarger.EditorTools
                     }
                 }
 
-                Debug.Log($"[Configs] Validation passed: weapons={database.Weapons.Count}, items={database.Items.Count}.");
+                Debug.Log($"[Configs] Validation passed: weapons={database.Weapons.Count}, items={database.Items.Count}, itemModifiers={database.ItemModifiers.ItemCount}.");
             }
             catch (ConfigLoadException exception)
             {

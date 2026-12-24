@@ -1,0 +1,5 @@
+itemId,stat,value
+leather_armor,MaxHealth,20
+ring_of_vigor,MaxHealth,10
+ring_of_swiftness,WalkSpeed,0.5
+ring_of_swiftness,RunSpeed,0.5

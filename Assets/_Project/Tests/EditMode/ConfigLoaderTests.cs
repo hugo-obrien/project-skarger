@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
 using _Project.Scripts.Config;
+using _Project.Scripts.Units.Stats;
 
 namespace ProjectSkarger.Tests.EditMode
 {
@@ -160,15 +161,136 @@ namespace ProjectSkarger.Tests.EditMode
         }
 
         [Test]
+        public void LoadFromDirectory_EquipmentItemsAndModifiers_LoadCorrectly()
+        {
+            WriteFile("Weapons/sword.json", ValidWeaponJson("sword", "weapon.sword.name", "Melee", 0, 2, 10, 1));
+            WriteFile("Tables/items.csv",
+                "id,displayName,weight,stackable,maxStack,itemType,iconKey,equipSlot,weaponId\n" +
+                "sword_item,item.sword_item.name,3,false,1,Weapon,,Weapon,sword\n" +
+                "leather_armor,item.leather_armor.name,5,false,1,Armor,,Armor,\n" +
+                "ring_of_vigor,item.ring_of_vigor.name,0.1,false,1,Ring,,Ring,\n");
+            WriteFile("Tables/item_modifiers.csv",
+                "itemId,stat,value\n" +
+                "leather_armor,MaxHealth,20\n" +
+                "ring_of_vigor,WalkSpeed,0.5\n" +
+                "ring_of_vigor,MaxHealth,10\n");
+
+            ConfigDatabase database = ConfigLoader.LoadFromDirectory(tempRoot);
+
+            Assert.IsTrue(database.Items.Get("sword_item").TryGetEquipSlot(
+                out _Project.Scripts.Equipment.ItemEquipSlot swordSlot));
+            Assert.AreEqual(_Project.Scripts.Equipment.ItemEquipSlot.Weapon, swordSlot);
+            Assert.AreEqual("sword", database.Items.Get("sword_item").weaponId);
+            Assert.IsTrue(database.Items.Get("leather_armor").TryGetEquipSlot(
+                out _Project.Scripts.Equipment.ItemEquipSlot armorSlot));
+            Assert.AreEqual(_Project.Scripts.Equipment.ItemEquipSlot.Armor, armorSlot);
+
+            Assert.AreEqual(1, database.ItemModifiers.Get("leather_armor").Count);
+            Assert.AreEqual(StatType.MaxHealth, database.ItemModifiers.Get("leather_armor")[0].stat);
+            Assert.AreEqual(20f, database.ItemModifiers.Get("leather_armor")[0].value);
+            Assert.AreEqual(2, database.ItemModifiers.Get("ring_of_vigor").Count);
+            Assert.AreEqual(StatType.WalkSpeed, database.ItemModifiers.Get("ring_of_vigor")[0].stat);
+            Assert.AreEqual(0.5f, database.ItemModifiers.Get("ring_of_vigor")[0].value);
+            Assert.AreEqual(StatType.MaxHealth, database.ItemModifiers.Get("ring_of_vigor")[1].stat);
+            Assert.AreEqual(10f, database.ItemModifiers.Get("ring_of_vigor")[1].value);
+            Assert.AreEqual(0, database.ItemModifiers.Get("missing").Count);
+        }
+
+        [Test]
+        public void LoadFromDirectory_InvalidModifierValuesAndDuplicates_ReportsErrors()
+        {
+            WriteFile("Tables/items.csv",
+                "id,displayName,weight,stackable,maxStack,itemType,iconKey,equipSlot,weaponId\n" +
+                "armor_item,item.armor_item.name,1,false,1,Armor,,Armor,\n");
+            WriteFile("Tables/item_modifiers.csv",
+                "itemId,stat,value\n" +
+                ",MaxHealth,10\n" +
+                "armor_item,,10\n" +
+                "armor_item,MaxHealth,\n" +
+                "armor_item,0,10\n" +
+                "armor_item,MaxHealth,NaN\n" +
+                "missing_item,MaxHealth,10\n" +
+                "armor_item,maxhealth,10\n" +
+                "armor_item,MaxHealth,20\n");
+
+            var exception = Assert.Throws<ConfigLoadException>(() => ConfigLoader.LoadFromDirectory(tempRoot));
+            Assert.IsNotNull(exception);
+
+            var messages = new List<string>();
+            foreach (ConfigValidationError error in exception.Errors)
+            {
+                messages.Add(error.ToString());
+            }
+
+            string all = string.Join("\n", messages);
+            StringAssert.Contains("itemId is required", all);
+            StringAssert.Contains("Invalid stat ''", all);
+            StringAssert.Contains("Empty value for field 'value'", all);
+            StringAssert.Contains("Invalid stat '0'", all);
+            StringAssert.Contains("finite float", all);
+            StringAssert.Contains("Unknown itemId 'missing_item'", all);
+            StringAssert.Contains("Duplicate modifier for item 'armor_item' and stat 'MaxHealth'", all);
+        }
+
+        [Test]
+        public void LoadFromDirectory_InvalidEquipmentAndModifiers_ReportsErrors()
+        {
+            WriteFile("Weapons/sword.json", ValidWeaponJson("sword", "weapon.sword.name", "Melee", 0, 2, 10, 1));
+            WriteFile("Tables/items.csv",
+                "id,displayName,weight,stackable,maxStack,itemType,iconKey,equipSlot,weaponId\n" +
+                "bad_slot,item.bad_slot.name,1,false,1,Weapon,,Helmet,sword\n" +
+                "bad_type,item.bad_type.name,1,false,1,Armor,,Weapon,sword\n" +
+                "stackable_armor,item.stackable_armor.name,1,true,5,Armor,,Armor,\n" +
+                "weapon_without_id,item.weapon_without_id.name,1,false,1,Weapon,,Weapon,\n" +
+                "weapon_unknown_id,item.weapon_unknown_id.name,1,false,1,Weapon,,Weapon,missing_weapon\n" +
+                "ring_with_weapon_id,item.ring_with_weapon_id.name,1,false,1,Ring,,Ring,sword\n" +
+                "armor_item,item.armor_item.name,1,false,1,Armor,,Armor,\n" +
+                "potion,item.potion.name,1,true,10,Consumable,,,\n");
+            WriteFile("Tables/item_modifiers.csv",
+                "itemId,stat,value\n" +
+                "missing_item,MaxHealth,10\n" +
+                "potion,MaxHealth,10\n" +
+                "armor_item,UnknownStat,10\n" +
+                "armor_item,MaxHealth,10\n" +
+                "armor_item,MaxHealth,20\n");
+
+            var exception = Assert.Throws<ConfigLoadException>(() => ConfigLoader.LoadFromDirectory(tempRoot));
+            Assert.IsNotNull(exception);
+
+            var messages = new List<string>();
+            foreach (ConfigValidationError error in exception.Errors)
+            {
+                messages.Add(error.ToString());
+            }
+
+            string all = string.Join("\n", messages);
+            StringAssert.Contains("Invalid equipSlot 'Helmet'", all);
+            StringAssert.Contains("must match equipSlot", all);
+            StringAssert.Contains("Equippable item must be non-stackable", all);
+            StringAssert.Contains("weaponId is required", all);
+            StringAssert.Contains("Unknown weaponId 'missing_weapon'", all);
+            StringAssert.Contains("weaponId must be empty for non-weapon items", all);
+            StringAssert.Contains("Unknown itemId 'missing_item'", all);
+            StringAssert.Contains("is not equippable and cannot have modifiers", all);
+            StringAssert.Contains("Invalid stat 'UnknownStat'", all);
+            StringAssert.Contains("Duplicate modifier for item 'armor_item' and stat 'MaxHealth'", all);
+        }
+
+        [Test]
         public void LoadFromStreamingAssets_SampleConfigs_AreValid()
         {
             ConfigDatabase database = ConfigLoader.LoadFromStreamingAssets();
 
-            Assert.GreaterOrEqual(database.Weapons.Count, 2);
+            Assert.GreaterOrEqual(database.Weapons.Count, 3);
             Assert.IsTrue(database.Weapons.Contains("dagger"));
             Assert.IsTrue(database.Weapons.Contains("bow"));
+            Assert.IsTrue(database.Weapons.Contains("iron_sword"));
             Assert.IsTrue(database.Items.Contains("health_potion"));
             Assert.IsTrue(database.Items.Contains("iron_sword"));
+            Assert.IsTrue(database.Items.Contains("leather_armor"));
+            Assert.IsTrue(database.Items.Contains("ring_of_swiftness"));
+            Assert.AreEqual(1, database.ItemModifiers.Get("leather_armor").Count);
+            Assert.AreEqual(2, database.ItemModifiers.Get("ring_of_swiftness").Count);
         }
 
         private void WriteFile(string relativePath, string content)

@@ -1,3 +1,7 @@
-id,displayName,weight,stackable,maxStack,itemType,iconKey
-health_potion,item.health_potion.name,0.5,true,10,Consumable,
-iron_sword,item.iron_sword.name,3.0,false,1,Weapon,
+id,displayName,weight,stackable,maxStack,itemType,iconKey,equipSlot,weaponId
+health_potion,item.health_potion.name,0.5,true,10,Consumable,,,
+iron_sword,item.iron_sword.name,3.0,false,1,Weapon,,Weapon,iron_sword
+short_bow,item.short_bow.name,1.5,false,1,Weapon,,Weapon,bow
+leather_armor,item.leather_armor.name,5.0,false,1,Armor,,Armor,
+ring_of_vigor,item.ring_of_vigor.name,0.1,false,1,Ring,,Ring,
+ring_of_swiftness,item.ring_of_swiftness.name,0.1,false,1,Ring,,Ring,
