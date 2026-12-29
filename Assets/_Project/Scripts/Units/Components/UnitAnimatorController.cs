@@ -23,8 +23,11 @@ namespace _Project.Scripts.Units.Components
         [SerializeField] private string attackTrigger = "Attack";
         [SerializeField] private string combatIdleTrigger = "IsInCombat";
         [SerializeField] private string attackTypeParam = "AttackType";
+        [SerializeField] private string punchLeftParam = "PunchLeft";
 
         private readonly Dictionary<string, int> hashes = new Dictionary<string, int>();
+        private AttackType? currentAttackType;
+        private bool nextPunchIsLeft;
         private readonly HashSet<int> knownParameterHashes = new HashSet<int>();
 
         private readonly Dictionary<int, AnimatorControllerParameterType> parameterTypes =
@@ -72,12 +75,21 @@ namespace _Project.Scripts.Units.Components
 
         public void PlayAttack()
         {
+            if (currentAttackType == AttackType.Melee
+                && TryResolve(punchLeftParam, AnimatorControllerParameterType.Bool, out int punchLeftHash))
+            {
+                animator.SetBool(punchLeftHash, nextPunchIsLeft);
+                nextPunchIsLeft = !nextPunchIsLeft;
+            }
+
             Trigger(attackTrigger);
         }
 
         public void SetCombatState(bool isInCombat, AttackType? attackType)
         {
             if (animator == null) return;
+
+            currentAttackType = attackType;
 
             if (TryResolve(combatIdleTrigger, AnimatorControllerParameterType.Bool, out int idleHash))
             {
